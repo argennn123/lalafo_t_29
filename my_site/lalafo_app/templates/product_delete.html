@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Удаление товара</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .delete-container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(15, 25, 50, 0.8);
+            border-radius: 25px;
+            padding: 50px;
+            border: 2px solid rgba(255, 50, 80, 0.4);
+            box-shadow: 0 15px 50px rgba(255, 50, 80, 0.3);
+            backdrop-filter: blur(10px);
+            animation: fadeInScale 0.5s ease forwards;
+            text-align: center;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .warning-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        h1 {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #ff3250;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            text-shadow: 0 0 20px rgba(255, 50, 80, 0.5);
+        }
+
+        .product-info {
+            background: rgba(10, 20, 40, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .product-name {
+            font-size: 1.3em;
+            color: #00d4ff;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-details {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95em;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            border: 2px solid;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, #ff3250, #ff1744);
+            color: #fff;
+            border-color: #ff3250;
+            box-shadow: 0 0 25px rgba(255, 50, 80, 0.4);
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(135deg, #ff1744, #d50032);
+            box-shadow: 0 0 35px rgba(255, 50, 80, 0.6);
+            transform: translateY(-2px);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        .cancel-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: #fff;
+        }
+
+        .cancel-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #00d4ff;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn a {
+            color: inherit;
+            text-decoration: none;
+            display: block;
+        }
+
+        .warning-text {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9em;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .delete-container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.4em;
+            }
+
+            .warning-icon {
+                font-size: 4em;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="delete-container">
+        <div class="warning-icon">⚠️</div>
+
+        <h1>Ты уверен? Ты хочешь удалить этот продукт?</h1>
+
+        {% if product %}
+        <div class="product-info">
+            <div class="product-name">{{ product.product_name }}</div>
+            <div class="product-details">Цена: {{ product.price }} сом</div>
+        </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="button-group">
+                <button type="submit">🗑️ Да, удалить</button>
+                <button type="button" class="cancel-btn">
+                    <a href="{% url 'product_list' %}">← Отмена</a>
+                </button>
+            </div>
+        </form>
+
+        <p class="warning-text">⚡ Это действие нельзя будет отменить</p>
+    </div>
+</body>
+</html>

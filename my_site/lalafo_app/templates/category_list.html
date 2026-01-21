@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Категории</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #0f172a, #020617);
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+
+        /* neon glow background */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(56,189,248,0.15), transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(99,102,241,0.15), transparent 40%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #38bdf8, #6366f1, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px rgba(56,189,248,0.4);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 26px;
+        }
+
+        .card {
+            position: relative;
+            padding: 26px;
+            border-radius: 18px;
+            background: rgba(2, 6, 23, 0.75);
+            border: 1px solid rgba(56,189,248,0.35);
+            box-shadow:
+                0 0 25px rgba(56,189,248,0.15),
+                inset 0 0 20px rgba(56,189,248,0.08);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #38bdf8, #6366f1, #38bdf8);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow:
+                0 0 45px rgba(56,189,248,0.45),
+                inset 0 0 30px rgba(99,102,241,0.25);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 26px;
+            font-weight: 600;
+            color: #e0f2fe;
+            text-shadow: 0 0 12px rgba(56,189,248,0.6);
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #020617;
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            box-shadow:
+                0 0 25px rgba(56,189,248,0.6),
+                0 0 45px rgba(99,102,241,0.4);
+            transition: all 0.25s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow:
+                0 0 40px rgba(56,189,248,0.9),
+                0 0 70px rgba(99,102,241,0.7);
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 18px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Все категории</h1>
+
+    <div class="grid">
+        {% for category in categories %}
+            <div class="card">
+                <h3>{{ category.category_name }}</h3>
+                <a href="#" class="btn">ОТКРЫТЬ</a>
+            </div>
+        {% empty %}
+            <p class="empty">Категорий пока нет</p>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
